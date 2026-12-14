@@ -123,7 +123,7 @@ while running:
     keys=pygame.key.get_pressed()
 
     screen.fill(background)
-    
+
     #Drawing menu
     if game_state=="menu":
         screen.blit(exit_button,(110, 337))
@@ -273,6 +273,7 @@ while running:
             if winner=="o":
                 wins_o+=1
             winner=""
+            turn="x"
             game_over_draw=False
             game_over=False
             x0y0=""
