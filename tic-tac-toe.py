@@ -36,10 +36,10 @@ turn="x"
 running = True
 
 game_over=False
+game_over_draw=False
 
 position_x=0
 position_y=0
-
 
 while running:
     for event in pygame.event.get():
@@ -217,11 +217,15 @@ while running:
             winner="o"
         game_over=True
 
+    if x0y0!=""and x0y1!="" and x0y2!="" and x1y0!="" and x2y0!="" and x1y1!="" and x2y1!="" and x2y2!="" and x1y2!="" and game_over==False:
+        game_over_draw=True
 
     if game_over:
         win_text=font.render(f"winner is: {winner}",True, white)
         screen.blit(win_text, (200,685))
-
+    if game_over_draw:
+        win_text=font.render("Its a draw!",True, white)
+        screen.blit(win_text, (200,685))
 
     pygame.display.flip()
 
