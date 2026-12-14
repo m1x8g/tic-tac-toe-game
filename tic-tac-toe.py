@@ -2,12 +2,12 @@ import pygame
 
 pygame.init()
 
+#fonts
 font=pygame.font.Font(None, 50)
 score_font=pygame.font.Font(None, 30)
 
 # Colours
 black = (0, 0, 0)
-
 background=("#090F1a")
 white = (255, 255, 255)
 
@@ -49,10 +49,12 @@ menu_text_to_play=font.render("Press here to play!",True, white)
 
 running = True
 
+#Game_state
 game_over=False
 game_over_draw=False
 game_state="menu"
 
+#click position
 position_x=0
 position_y=0
 
@@ -121,6 +123,8 @@ while running:
     keys=pygame.key.get_pressed()
 
     screen.fill(background)
+    
+    #Drawing menu
     if game_state=="menu":
         screen.blit(exit_button,(110, 337))
         screen.blit(play_button,(110, 137))
@@ -252,6 +256,7 @@ while running:
         if x0y0!=""and x0y1!="" and x0y2!="" and x1y0!="" and x2y0!="" and x1y1!="" and x2y1!="" and x2y2!="" and x1y2!="" and game_over==False:
             game_over_draw=True
 
+        #check game_over or draw and execute text
         if game_over:
             win_text=font.render(f"winner is: {winner}",True, white)
             screen.blit(win_text, (200,650))
@@ -261,6 +266,7 @@ while running:
             screen.blit(win_text, (200,650))
             screen.blit(restart_text, (150,700))
 
+        #check for restart and restart
         if keys[pygame.K_r]:
             if winner=="x":
                 wins_x+=1
